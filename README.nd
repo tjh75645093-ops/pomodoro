@@ -1,0 +1,136 @@
+# 番茄钟
+
+一个移动端优先的纯静态番茄钟浏览器应用。项目使用 HTML、CSS 和原生 JavaScript ES Modules 实现，不依赖前端框架或构建工具。
+
+## 当前状态
+
+- 已完成计时、暂停、继续、重置、专注完成、休息流程。
+- 已完成设置页、自定义专注/休息时长、本地保存。
+- 已完成统计页、我的页、偏好开关、头像和用户名本地保存。
+- 已完成提示音、完成反馈、计时快照恢复、移动端适配和基础可访问性。
+- 已提供验收清单：`docs/acceptance-checklist.md`。
+
+## 目录结构
+
+```text
+.
+├── AGENTS.md
+├── README.nd
+├── app/
+│   ├── index.html
+│   ├── styles.css
+│   ├── main.js
+│   ├── state.js
+│   ├── timer.js
+│   ├── router.js
+│   ├── settings.js
+│   ├── storage.js
+│   ├── stats.js
+│   ├── profile.js
+│   ├── feedback.js
+│   ├── icons.js
+│   └── assets/
+├── assets/
+│   ├── bug/
+│   ├── design/
+│   └── reference/
+├── docs/
+└── notes/
+```
+
+## 本地预览
+
+`app/` 是静态站点根目录。当前会话可直接访问：
+
+```text
+http://127.0.0.1:4190/index.html
+```
+
+如果预览服务没有运行，可使用项目内置 Node 静态服务：
+
+```powershell
+node app/static-server.mjs 4190 127.0.0.1
+```
+
+如需手机访问，绑定到局域网地址：
+
+```powershell
+node app/static-server.mjs 4190 0.0.0.0
+```
+
+然后在手机浏览器打开电脑的局域网地址，例如：
+
+```text
+http://10.37.126.177:4190/index.html
+```
+
+手机和电脑需要在同一个 Wi-Fi 下。
+
+## 常用预览地址
+
+```text
+首页/计时页: http://127.0.0.1:4190/index.html
+设置页:     http://127.0.0.1:4190/index.html?route=settings
+统计页:     http://127.0.0.1:4190/index.html?route=stats
+我的页:     http://127.0.0.1:4190/index.html?route=profile
+暂停态:     http://127.0.0.1:4190/index.html?state=paused
+已完成:     http://127.0.0.1:4190/index.html?state=completed
+休息中:     http://127.0.0.1:4190/index.html?state=break
+```
+
+## 部署方式
+
+这是纯静态应用，部署时将 `app/` 目录作为站点根目录即可。
+
+可选部署目标：
+
+- GitHub Pages
+- Netlify
+- Vercel 静态站点
+- Nginx 静态目录
+- 任意支持静态文件托管的服务器
+
+部署入口文件为：
+
+```text
+app/index.html
+```
+
+所有资源路径均为相对路径，部署到静态站点根目录时无需构建。
+
+## 交付前检查
+
+交付前按 `docs/acceptance-checklist.md` 回归，重点确认：
+
+- 首页无白屏，无资源 404。
+- 计时开始、暂停、继续、重置正常。
+- 专注完成后统计数据更新。
+- 休息流程正常。
+- 设置、偏好、统计和计时快照刷新后保留。
+- 375 × 812 视口下页面不溢出，底部导航固定。
+- 手机局域网预览可访问。
+
+推荐语法检查文件：
+
+```text
+app/main.js
+app/state.js
+app/timer.js
+app/router.js
+app/settings.js
+app/storage.js
+app/stats.js
+app/profile.js
+app/feedback.js
+app/icons.js
+```
+
+## 开发约定
+
+- 所有应用代码放入 `app/`。
+- 产品文档、需求迭代记录和关键决策放入 `docs/`。
+- 设计效果图和 UI 参考放入 `assets/design/`。
+- 测试报错截图放入 `assets/bug/`。
+- 参考图和灵感素材放入 `assets/reference/`。
+- 学习笔记、踩坑记录和技术方案放入 `notes/`。
+- 后续开发 AI 请先阅读 `AGENTS.md` 和本文件，再开始修改项目。
